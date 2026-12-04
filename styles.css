@@ -1,0 +1,181 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  height: 100vh;
+  display: flex;
+  background-color: #f0f2f5;
+  color: #1c1e21;
+}
+
+/* 左側：頻道列表 */
+.sidebar {
+  width: 260px;
+  background-color: #ffffff;
+  border-right: 1px solid #e4e6eb;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-header {
+  height: 60px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+  border-bottom: 1px solid #e4e6eb;
+}
+
+.room-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.room-item {
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: background-color 0.15s;
+}
+
+.room-item:hover {
+  background-color: #f2f3f5;
+}
+
+.room-item.active {
+  background-color: #e7f3ff;
+  color: #0066cc;
+  font-weight: 600;
+}
+
+/* 右側：主聊天區 */
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-header {
+  height: 60px;
+  padding: 0 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e4e6eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-header h2 {
+  font-size: 16px;
+}
+
+.status-badge {
+  font-size: 12px;
+  color: #31a24c;
+}
+
+/* 中間訊息捲動區 */
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 訊息氣泡 */
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 70%;
+}
+
+.msg-meta {
+  font-size: 12px;
+  color: #65676b;
+  margin-bottom: 4px;
+  display: flex;
+  gap: 6px;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* 對方訊息（靠左） */
+.message-wrapper.other {
+  align-self: flex-start;
+}
+
+.message-wrapper.other .bubble {
+  background-color: #ffffff;
+  border: 1px solid #e4e6eb;
+  border-bottom-left-radius: 4px;
+}
+
+/* 自己訊息（靠右） */
+.message-wrapper.me {
+  align-self: flex-end;
+}
+
+.message-wrapper.me .msg-meta {
+  justify-content: flex-end;
+}
+
+.message-wrapper.me .bubble {
+  background-color: #0066cc;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+/* 底部輸入區 */
+.chat-input-area {
+  padding: 14px 24px;
+  background-color: #ffffff;
+  border-top: 1px solid #e4e6eb;
+  display: flex;
+  gap: 12px;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #ccd0d5;
+  border-radius: 20px;
+  font-size: 15px;
+  outline: none;
+}
+
+.chat-input:focus {
+  border-color: #0066cc;
+}
+
+.send-btn {
+  padding: 0 20px;
+  background-color: #0066cc;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background-color: #0052a3;
+}
